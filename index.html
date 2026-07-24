@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Ardoise Occitane - Restaurant à Montbazens</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --bg-dark: #12100e;
+            --bg-card: #1c1815;
+            --bg-card-hover: #26211d;
+            --accent-gold: #d4a359;
+            --accent-gold-light: #f3cf8d;
+            --accent-terracotta: #c85a32;
+            --text-light: #f5f0eb;
+            --text-muted: #a69d95;
+            --border-color: rgba(212, 163, 89, 0.2);
+            --font-heading: 'Cinzel', serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.2rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+            background: linear-gradient(to bottom, rgba(18, 16, 14, 0.95), rgba(18, 16, 14, 0));
+        }
+
+        .navbar.scrolled {
+            background-color: rgba(18, 16, 14, 0.98);
+            padding: 0.8rem 4rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-light);
+            text-decoration: none;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--accent-gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            position: relative;
+            padding-bottom: 4px;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-gold);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .nav-btn {
+            background-color: var(--accent-gold);
+            color: var(--bg-dark);
+            padding: 0.6rem 1.4rem;
+            border-radius: 4px;
+            font-weight: 600;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            border: 1px solid var(--accent-gold);
+        }
+
+        .nav-btn:hover {
+            background-color: transparent;
+            color: var(--accent-gold);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--text-light);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(rgba(18, 16, 14, 0.75), rgba(18, 16, 14, 0.85)), 
+                        url('https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 1rem;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin-top: 60px;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(212, 163, 89, 0.15);
+            border: 1px solid var(--accent-gold);
+            padding: 6px 16px;
+            border-radius: 50px;
+            color: var(--accent-gold-light);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-title {
+            font-family: var(--font-heading);
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #fff;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .hero-title span {
+            color: var(--accent-gold);
+            display: block;
+            font-size: 2.2rem;
+            font-weight: 500;
+            margin-top: 0.5rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.9rem 2.2rem;
+            border-radius: 4px;
+            font-weight: 600;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-gold);
+            color: var(--bg-dark);
+            border: 1px solid var(--accent-gold);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-gold-light);
+            box-shadow: 0 0 20px rgba(212, 163, 89, 0.4);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-light);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-gold);
+            color: var(--accent-gold);
+            background: rgba(212, 163, 89, 0.05);
+        }
+
+        .hero-info-bar {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1100px;
+            background: rgba(28, 24, 21, 0.95);
+            border: 1px solid var(--border-color);
+            border-bottom: none;
+            border-radius: 12px 12px 0 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            padding: 1.5rem;
+            gap: 1.5rem;
+            box-shadow: 0 -10px 30px rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-align: left;
+        }
+
+        .info-item i {
+            font-size: 1.8rem;
+            color: var(--accent-gold);
+        }
+
+        .info-item h4 {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-item p {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-subtitle {
+            color: var(--accent-gold);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 2.8rem;
+            color: var(--text-light);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-gold);
+            margin: 1rem auto 0;
+        }
+
+        /* À Propos */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .feature-box {
+            background-color: var(--bg-card);
+            padding: 1.2rem;
+            border-radius: 8px;
+            border-left: 3px solid var(--accent-gold);
+        }
+
+        .feature-box h4 {
+            color: var(--text-light);
+            margin-bottom: 0.3rem;
+            font-size: 1.05rem;
+        }
+
+        .feature-box p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .about-images {
+            position: relative;
+        }
+
+        .about-img-main {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+            border: 1px solid var(--border-color);
+        }
+
+        .about-badge {
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            background-color: var(--accent-gold);
+            color: var(--bg-dark);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .about-badge .number {
+            font-family: var(--font-heading);
+            font-size: 2.2rem;
+            font-weight: 800;
+            line-height: 1;
+        }
+
+        .about-badge .text {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        /* Menu Section */
+        .menu-section {
+            background-color: #161311;
+            position: relative;
+            padding-bottom: 7rem;
+        }
+
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-light);
+            padding: 0.7rem 1.8rem;
+            border-radius: 30px;
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tab-btn.active,
+        .tab-btn:hover {
+            background-color: var(--accent-gold);
+            color: var(--bg-dark);
+            border-color: var(--accent-gold);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .menu-card {
+            background-color: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent-gold);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+        }
+
+        .menu-card-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .menu-card-body {
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .menu-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.8rem;
+        }
+
+        .menu-item-title {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            color: var(--text-light);
+            font-weight: 700;
+        }
+
+        .menu-item-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+        }
+
+        .menu-item-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1.2rem;
+            flex-grow: 1;
+        }
+
+        .menu-item-tag {
+            align-self: flex-start;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            padding: 3px 10px;
+            border-radius: 12px;
+            background: rgba(212, 163, 89, 0.1);
+            color: var(--accent-gold-light);
+            border: 1px solid var(--border-color);
+        }
+
+        /* Avis / Reviews */
+        .reviews-summary {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2.5rem;
+            display: grid;
+            grid-template-columns: 200px 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .rating-big {
+            text-align: center;
+            border-right: 1px solid var(--border-color);
+            padding-right: 2rem;
+        }
+
+        .rating-number {
+            font-family: var(--font-heading);
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--text-light);
+            line-height: 1;
+        }
+
+        .rating-stars {
+            color: #ffc107;
+            font-size: 1.1rem;
+            margin: 0.5rem 0;
+        }
+
+        .rating-count {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .rating-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+        }
+
+        .review-tag {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .review-tag span {
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .review-card {
+            background-color: var(--bg-card);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .review-user {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .user-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: var(--accent-terracotta);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .user-info h4 {
+            font-size: 1rem;
+            color: var(--text-light);
+        }
+
+        .user-info p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .review-content {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .review-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 1rem;
+        }
+
+        /* Horaires & Contact Section */
+        .contact-section {
+            background: linear-gradient(rgba(18, 16, 14, 0.9), rgba(18, 16, 14, 0.9)),
+                        url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1920&auto=format&fit=crop') center/cover fixed;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-card {
+            background-color: rgba(28, 24, 21, 0.9);
+            padding: 2.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.6rem;
+            color: var(--accent-gold);
+            margin-bottom: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hours-list {
+            list-style: none;
+        }
+
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.95rem;
+        }
+
+        .hours-list li:last-child {
+            border-bottom: none;
+        }
+
+        .hours-list .day {
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .hours-list .time {
+            color: var(--text-muted);
+        }
+
+        .hours-list .highlight {
+            color: var(--accent-gold-light);
+            font-weight: 600;
+        }
+
+        .contact-info-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.2rem;
+        }
+
+        .contact-info-item i {
+            font-size: 1.4rem;
+            color: var(--accent-gold);
+            margin-top: 3px;
+        }
+
+        .contact-info-item div h5 {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+
+        .contact-info-item div p, 
+        .contact-info-item div a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 1.05rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .contact-info-item div a:hover {
+            color: var(--accent-gold);
+        }
+
+        .map-container {
+            margin-top: 2rem;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            height: 200px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0b0a09;
+            padding: 3rem 2rem 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.2rem;
+        }
+
+        .social-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background-color: var(--bg-card);
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+        }
+
+        .social-btn:hover {
+            background-color: var(--accent-gold);
+            color: var(--bg-dark);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 1.5rem;
+            width: 100%;
+        }
+
+        /* Modal Reservation */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 2.5rem;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .close-modal:hover {
+            color: var(--text-light);
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            color: var(--text-light);
+            font-family: var(--font-body);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .navbar { padding: 1rem 2rem; }
+            .navbar.scrolled { padding: 0.8rem 2rem; }
+            .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .reviews-summary { grid-template-columns: 1fr; text-align: center; }
+            .rating-big { border-right: none; border-bottom: 1px solid var(--border-color); padding-right: 0; padding-bottom: 1.5rem; }
+            .rating-tags { justify-content: center; }
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.8rem; }
+            .hero-title span { font-size: 1.6rem; }
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background-color: var(--bg-dark);
+                flex-direction: column;
+                align-items: center;
+                padding-top: 3rem;
+                transition: var(--transition);
+            }
+            .nav-links.active { left: 0; }
+            .menu-toggle { display: block; }
+            .hero-info-bar { position: relative; bottom: auto; left: auto; transform: none; width: 100%; margin-top: 3rem; border-radius: 12px; border-bottom: 1px solid var(--border-color); }
+            .about-badge { position: relative; bottom: auto; left: auto; margin-top: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="logo">
+            <i class="fa-solid fa-utensils" style="color: var(--accent-gold);"></i>
+            L'Ardoise <span>Occitane</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#accueil" class="active">Accueil</a></li>
+            <li><a href="#apropos">À Propos</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#avis">Avis</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div style="display: flex; align-items: center; gap: 1rem;">
+            <a href="#contact" class="nav-btn" onclick="openModal()">Réserver</a>
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header / Hero Section -->
+    <header class="hero" id="accueil">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fa-solid fa-star"></i> 4.7 / 5 (147 avis Google)
+            </div>
+            <h1 class="hero-title">
+                L'Ardoise Occitane
+                <span>Cuisine Authentique & Conviviale</span>
+            </h1>
+            <p class="hero-subtitle">
+                Découvrez une gastronomie généreuse au cœur de Montbazens. Spécialités du Sud-Ouest, burgers maison et produits de saison dans une ambiance chaleureuse.
+            </p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn btn-primary"><i class="fa-solid fa-book-open"></i> Découvrir le Menu</a>
+                <a href="tel:0581351065" class="btn btn-secondary"><i class="fa-solid fa-phone"></i> 05 81 35 10 65</a>
+            </div>
+
+            <!-- Info Bar Quick Access -->
+            <div class="hero-info-bar">
+                <div class="info-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div>
+                        <h4>Adresse</h4>
+                        <p>36 Av. du Ségala, Montbazens</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fa-solid fa-euro-sign"></i>
+                    <div>
+                        <h4>Budget</h4>
+                        <p>10 € – 20 € par personne</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <i class="fa-solid fa-clock"></i>
+                    <div>
+                        <h4>Service</h4>
+                        <p>Midi & Soir (Dès 17h30)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Section À Propos -->
+    <section id="apropos">
+        <div class="about-grid">
+            <div class="about-text">
+                <div>
+                    <span class="section-subtitle">Bienvenue chez vous</span>
+                    <h2 class="section-title" style="text-align: left;">Une Passion du Terroir</h2>
+                </div>
+                <p>
+                    Situé au cœur de Montbazens, <strong>L'Ardoise Occitane</strong> est l'adresse incontournable pour les amoureux de la bonne cuisine et des moments partagés. Entre bar de village chaleureux et restaurant gourmand, nous vous accueillons avec le sourire pour vous faire redécouvrir les saveurs authentiques du Ségala et du Sud-Ouest.
+                </p>
+                <p>
+                    Chaque jour, nous sélectionnons des ingrédients frais et locaux pour composer nos plats du jour, nos pièces de viande savoureuses et nos desserts généreux. Que ce soit pour un repas de famille, un déjeuner rapide ou un cocktail entre amis, notre équipe met tout en œuvre pour vous régaler.
+                </p>
+                <div class="about-features">
+                    <div class="feature-box">
+                        <h4><i class="fa-solid fa-check" style="color:var(--accent-gold);"></i> Repas sur place</h4>
+                        <p>Une salle conviviale et une ambiance animée les soirs de week-end.</p>
+                    </div>
+                    <div class="feature-box">
+                        <h4><i class="fa-solid fa-heart" style="color:var(--accent-gold);"></i> Produits Frais</h4>
+                        <p>Frites maison, viandes locales et recettes mijotées avec soin.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="about-images">
+                <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?q=80&w=800&auto=format&fit=crop" alt="Intérieur du restaurant" class="about-img-main">
+                <div class="about-badge">
+                    <div class="number">100%</div>
+                    <div class="text">Fait Maison & Convivial</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Menu -->
+    <section id="menu" class="menu-section">
+        <div class="section-header">
+            <span class="section-subtitle">Gourmandise & Tradition</span>
+            <h2 class="section-title">Notre Carte</h2>
+        </div>
+
+        <div class="menu-tabs">
+            <button class="tab-btn active" onclick="filterMenu('all')">Tous les plats</button>
+            <button class="tab-btn" onclick="filterMenu('specialites')">Spécialités</button>
+            <button class="tab-btn" onclick="filterMenu('burgers')">Burgers & Salades</button>
+            <button class="tab-btn" onclick="filterMenu('desserts')">Desserts & Boissons</button>
+        </div>
+
+        <div class="menu-grid" id="menuGrid">
+            <!-- Plat 1 -->
+            <div class="menu-card" data-category="specialites">
+                <img src="https://images.unsplash.com/photo-1514944288352-fffac99f0bdf?q=80&w=600&auto=format&fit=crop" alt="Magret de Canard" class="menu-card-img">
+                <div class="menu-card-body">
+                    <div class="menu-card-header">
+                        <h3 class="menu-item-title">Magret de Canard</h3>
+                        <span class="menu-item-price">18.50 €</span>
+                    </div>
+                    <p class="menu-item-desc">Magret rôti au miel et au thym, servi avec nos frites fraîches maison croustillantes et jus réduit.</p>
+                    <span class="menu-item-tag"><i class="fa-solid fa-fire"></i> Incontournable</span>
+                </div>
+            </div>
+
+            <!-- Plat 2 -->
+            <div class="menu-card" data-category="burgers">
+                <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=600&auto=format&fit=crop" alt="Burger L'Assiette Occitane" class="menu-card-img">
+                <div class="menu-card-body">
+                    <div class="menu-card-header">
+                        <h3 class="menu-item-title">Burger "L'Ardoise"</h3>
+                        <span class="menu-item-price">16.00 €</span>
+                    </div>
+                    <p class="menu-item-desc">Steak haché de bœuf local, fromage de Roquefort AOP ou Cantal, confit d'oignons, bacon grillé et frites maison.</p>
+                    <span class="menu-item-tag"><i class="fa-solid fa-star"></i> Spécialité Maison</span>
+                </div>
+            </div>
+
+            <!-- Plat 3 -->
+            <div class="menu-card" data-category="specialites">
+                <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?q=80&w=600&auto=format&fit=crop" alt="Faux-Filet grillé" class="menu-card-img">
+                <div class="menu-card-body">
+                    <div class="menu-card-header">
+                        <h3 class="menu-item-title">Pièce du Boucher Grillée</h3>
+                        <span class="menu-item-price">17.00 €</span>
+                    </div>
+                    <p class="menu-item-desc">Faux-filet d'Aveyron grillé selon votre convenance, beurre maître d'hôtel et frites dorées.</p>
+                    <span class="menu-item-tag">Viande Locale</span>
+                </div>
+            </div>
+
+            <!-- Plat 4 -->
+            <div class="menu-card" data-category="burgers">
+                <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?q=80&w=600&auto=format&fit=crop" alt="Grande Salade Occitane" class="menu-card-img">
+                <div class="menu-card-body">
+                    <div class="menu-card-header">
+                        <h3 class="menu-item-title">Grande Salade Occitane</h3>
+                        <span class="menu-item-price">14.50 €</span>
+                    </div>
+                    <p class="menu-item-desc">Mélange de jeunes pousses, gésiers confits, gaufre salée, cabécou chaud sur toast et noix perforées.</p>
+                    <span class="menu-item-tag">Fraîcheur</span>
+                </div>
+            </div>
+
+            <!-- Plat 5 -->
+            <div class="menu-card" data-category="desserts">
+                <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?q=80&w=600&auto=format&fit=crop" alt="Profiteroles" class="menu-card-img">
+                <div class="menu-card-body">
+                    <div class="menu-card-header">
+                        <h3 class="menu-item-title">Profiteroles Maison</h3>
+                        <span class="menu-item-price">7.50 €</span>
+                    </div>
+                    <p class="menu-item-desc">Choux faits maison garnis de glace vanille intense, sauce chocolat chaud et chantilly.</p>
+                    <span class="menu-item-tag">Dessert</span>
+                </div>
+            </div>
+
+            <!-- Plat 6 -->
+            <div class="menu-card" data-category="desserts">
+                <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=600&auto=format&fit=crop" alt="Cocktail Maison" class="menu-card-img">
+                <div class="menu-card-body">
+                    <div class="menu-card-header">
+                        <h3 class="menu-item-title">Cocktail Signature</h3>
+                        <span class="menu-item-price">8.00 €</span>
+                    </div>
+                    <p class="menu-item-desc">Création du barman aux saveurs fruitées et rafraîchissantes, parfait pour débuter la soirée.</p>
+                    <span class="menu-item-tag">Bar</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Avis Clients -->
+    <section id="avis">
+        <div class="section-header">
+            <span class="section-subtitle">Ce que disent nos visiteurs</span>
+            <h2 class="section-title">Avis & Expériences</h2>
+        </div>
+
+        <div class="reviews-summary">
+            <div class="rating-big">
+                <div class="rating-number">4.7</div>
+                <div class="rating-stars">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star-half-stroke"></i>
+                </div>
+                <div class="rating-count">Basé sur 147 avis Google</div>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 1rem; color: var(--text-light);">Ce que nos clients apprécient le plus :</h4>
+                <div class="rating-tags">
+                    <div class="review-tag"><i class="fa-solid fa-martini-glass-citrus"></i> Cocktails <span>(10)</span></div>
+                    <div class="review-tag"><i class="fa-solid fa-ice-cream"></i> Desserts <span>(8)</span></div>
+                    <div class="review-tag"><i class="fa-solid fa-smile"></i> Accueil & Sourire <span>(5)</span></div>
+                    <div class="review-tag"><i class="fa-solid fa-utensils"></i> Entrées Savoureuses <span>(4)</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="reviews-grid">
+            <!-- Avis 1 -->
+            <div class="review-card">
+                <div>
+                    <div class="review-user">
+                        <div class="user-avatar">JM</div>
+                        <div class="user-info">
+                            <h4>Jean Michel IMBERT</h4>
+                            <p>3 avis · Mai</p>
+                        </div>
+                    </div>
+                    <div class="rating-stars" style="font-size: 0.9rem; margin-bottom: 0.8rem;">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="review-content">
+                        "Repas pour la fête des mères avec un menu établi à l'avance. C'était un vrai régal pour les papilles. Rapport qualité prix imbattable. Service très bien. Je recommande."
+                    </p>
+                </div>
+                <div class="review-footer">
+                    <span><i class="fa-brands fa-google"></i> Avis Google</span>
+                    <span style="color: var(--accent-gold);"><i class="fa-solid fa-thumbs-up"></i> Recommandé</span>
+                </div>
+            </div>
+
+            <!-- Avis 2 -->
+            <div class="review-card">
+                <div>
+                    <div class="review-user">
+                        <div class="user-avatar" style="background-color: #3b82f6;">EB</div>
+                        <div class="user-info">
+                            <h4>Elodie Borrel</h4>
+                            <p>Local Guide · Juillet</p>
+                        </div>
+                    </div>
+                    <div class="rating-stars" style="font-size: 0.9rem; margin-bottom: 0.8rem;">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="review-content">
+                        "Excellent accueil, très bien reçu, nous sommes partis ravis, aussi bien satisfaits par le plat du jour que les burgers et desserts."
+                    </p>
+                </div>
+                <div class="review-footer">
+                    <span><i class="fa-brands fa-google"></i> Avis Google</span>
+                    <span style="color: var(--accent-gold);"><i class="fa-solid fa-thumbs-up"></i> Recommandé</span>
+                </div>
+            </div>
+
+            <!-- Avis 3 -->
+            <div class="review-card">
+                <div>
+                    <div class="review-user">
+                        <div class="user-avatar" style="background-color: #10b981;">TD</div>
+                        <div class="user-info">
+                            <h4>Thierry Denaix</h4>
+                            <p>1 avis · Juillet</p>
+                        </div>
+                    </div>
+                    <div class="rating-stars" style="font-size: 0.9rem; margin-bottom: 0.8rem;">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="review-content">
+                        "Bar qui fait restaurant. Venu un vendredi. Si vous aimez les bonnes salades (les plats servis à la table voisine donnaient aussi envie) et le bruit convivial, vous êtes au bon endroit."
+                    </p>
+                </div>
+                <div class="review-footer">
+                    <span><i class="fa-brands fa-google"></i> Avis Google</span>
+                    <span style="color: var(--accent-gold);"><i class="fa-solid fa-thumbs-up"></i> Recommandé</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Horaires & Contact -->
+    <section id="contact" class="contact-section">
+        <div class="section-header">
+            <span class="section-subtitle">Nous Trouver & Réserver</span>
+            <h2 class="section-title">Horaires & Contact</h2>
+        </div>
+
+        <div class="contact-grid">
+            <!-- Horaires -->
+            <div class="contact-card">
+                <h3><i class="fa-regular fa-clock"></i> Horaires d'Ouverture</h3>
+                <ul class="hours-list">
+                    <li>
+                        <span class="day">Lundi</span>
+                        <span class="time">10:00 - 15:00 | 17:30 - 22:30</span>
+                    </li>
+                    <li>
+                        <span class="day">Mardi</span>
+                        <span class="time">10:00 - 15:00 | 17:30 - 22:30</span>
+                    </li>
+                    <li>
+                        <span class="day">Mercredi</span>
+                        <span class="time">10:00 - 15:00 | 17:30 - 22:30</span>
+                    </li>
+                    <li>
+                        <span class="day">Jeudi</span>
+                        <span class="time">10:00 - 15:00 | 17:30 - 22:30</span>
+                    </li>
+                    <li>
+                        <span class="day">Vendredi</span>
+                        <span class="time highlight">10:00 - 15:00 | 17:30 - 23:30</span>
+                    </li>
+                    <li>
+                        <span class="day">Samedi</span>
+                        <span class="time highlight">10:00 - 15:00 | 17:30 - 23:30</span>
+                    </li>
+                    <li>
+                        <span class="day">Dimanche</span>
+                        <span class="time">Fermé</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Contact & Infoline -->
+            <div class="contact-card">
+                <h3><i class="fa-solid fa-map-pin"></i> Informations Pratiques</h3>
+                <ul class="contact-info-list">
+                    <li class="contact-info-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <div>
+                            <h5>Adresse</h5>
+                            <p>36 Av. du Ségala, 12220 Montbazens</p>
+                            <span style="font-size: 0.8rem; color: var(--text-muted);">Plus de détails : Code Plus F6GH+84</span>
+                        </div>
+                    </li>
+                    <li class="contact-info-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <div>
+                            <h5>Téléphone</h5>
+                            <a href="tel:0581351065">05 81 35 10 65</a>
+                        </div>
+                    </li>
+                    <li class="contact-info-item">
+                        <i class="fa-brands fa-facebook"></i>
+                        <div>
+                            <h5>Réseaux Sociaux</h5>
+                            <a href="https://facebook.com" target="_blank">Suivez-nous sur Facebook</a>
+                        </div>
+                    </li>
+                </ul>
+
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2868.528345719875!2d2.2858888!3d44.4764831!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12b2e8fbdfd2182b%3A0x6b4507bd7a1b02d5!2s36%20Av.%20du%20S%C3%A9gala%2C%2012220%20Montbazens!5e0!3m2!1sfr!2sfr!4v1690000000000!5m2!1sfr!2sfr" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-utensils" style="color: var(--accent-gold);"></i>
+                L'Ardoise <span>Occitane</span>
+            </a>
+            <p style="color: var(--text-muted); max-width: 500px; font-size: 0.9rem;">
+                Spécialités régionales, burgers faits maison et moments chaleureux à Montbazens.
+            </p>
+            <div class="social-links">
+                <a href="https://facebook.com" class="social-btn" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" class="social-btn" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="social-btn" aria-label="Tripadvisor"><i class="fa-solid fa-a"></i></a>
+            </div>
+            <div class="copyright">
+                &copy; 2026 L'Ardoise Occitane - Tous droits réservés.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Réservation -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h3 style="font-family: var(--font-heading); color: var(--accent-gold); margin-bottom: 1.5rem;">Réserver une Table</h3>
+            <form onsubmit="handleBooking(event)">
+                <div class="form-group">
+                    <label>Nom complet</label>
+                    <input type="text" class="form-control" required placeholder="Votre nom">
+                </div>
+                <div class="form-group">
+                    <label>Téléphone</label>
+                    <input type="tel" class="form-control" required placeholder="06 00 00 00 00">
+                </div>
+                <div class="form-group">
+                    <label>Nombre de personnes</label>
+                    <input type="number" class="form-control" min="1" max="20" value="2" required>
+                </div>
+                <div class="form-group">
+                    <label>Date & Heure</label>
+                    <input type="datetime-local" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem; justify-content: center;">Confirmer la demande</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts JavaScript -->
+    <script>
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Close Mobile Menu when clicking link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Filter Menu Categories
+        function filterMenu(category) {
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            const cards = document.querySelectorAll('.menu-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        // Modal Reservation
+        function openModal() {
+            document.getElementById('bookingModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('bookingModal').classList.remove('active');
+        }
+
+        function handleBooking(e) {
+            e.preventDefault();
+            alert('Merci ! Votre demande de réservation a bien été envoyée. Nous vous contacterons rapidement pour confirmer.');
+            closeModal();
+        }
+
+        // Close Modal when clicking outside content
+        window.onclick = function(event) {
+            const modal = document.getElementById('bookingModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
